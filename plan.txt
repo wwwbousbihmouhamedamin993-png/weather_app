@@ -1,0 +1,33 @@
+DAY 1: 
+  → Create project
+  → Add dio
+  → Get OpenWeatherMap free API key
+  → Fetch weather JSON for one hardcoded city
+  → Print it in console
+  → Show temperature on screen with setState
+
+DAY 2:
+  → Create Weather class manually (fromJson)
+  → Parse the JSON into your Weather class
+  → Show: city, temp, description, icon on screen
+  → Add a TextField so user can type any city
+
+DAY 3:
+  → Delete manual Weather class
+  → Recreate with @freezed + build_runner
+  → Same app, cleaner models
+  → See the difference
+
+DAY 4:
+  → Add SharedPreferences
+  → Save favorite cities
+  → Show favorites list
+  → Tap favorite → load its weather
+
+DAY 5:
+  → Polish UI
+  → Push to GitHub
+  → Done
+
+One app. Upgraded daily. No wasted work.
+Start today.
