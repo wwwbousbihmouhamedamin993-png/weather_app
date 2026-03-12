@@ -1,6 +1,7 @@
 import 'dart:developer' as consol;
 
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:weather_app/models/weather_model.dart';
 import 'package:weather_app/services/weather_service.dart';
 
@@ -32,6 +33,20 @@ class _AppViewState extends State<AppView> {
   final weather = WeatherService();
   WeatherModel? weatherModel;
   bool isLoading = false;
+  List<String> favourites = [];
+
+  @override
+  void initState() {
+    loadFavourites();
+    super.initState();
+  }
+
+  void loadFavourites() async {
+    final pref = await SharedPreferences.getInstance();
+    setState(() {
+      favourites = pref.getStringList('favourites') ?? [];
+    });
+  }
 
   void fetchWeather() async {
     if (textC.text.isEmpty) return;
@@ -88,6 +103,41 @@ class _AppViewState extends State<AppView> {
                 ),
               ],
             ),
+          ElevatedButton.icon(
+            onPressed: () async {
+              final prefs = await SharedPreferences.getInstance();
+              List<String> favourite = prefs.getStringList('favourites') ?? [];
+              if (!favourite.contains(weatherModel!.cityName)) {
+                favourite.add(weatherModel!.cityName);
+                await prefs.setStringList('favourites', favourite);
+                loadFavourites();
+              }
+            },
+            label: Icon(Icons.favorite),
+          ),
+          Expanded(
+            child: ListView.builder(
+              itemCount: favourites.length,
+              itemBuilder: (context, index) {
+                return ListTile(
+                  title: Text(favourites[index]),
+                  onTap: () {
+                    textC.text = favourites[index];
+                    fetchWeather();
+                  },
+                  trailing: IconButton(
+                    onPressed: () async {
+                      final preff = await SharedPreferences.getInstance();
+                      favourites.remove(favourites[index]);
+                      preff.setStringList('favourites', favourites);
+                      loadFavourites();
+                    },
+                    icon: Icon(Icons.delete),
+                  ),
+                );
+              },
+            ),
+          ),
         ],
       ),
     );
